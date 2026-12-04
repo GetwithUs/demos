@@ -21,7 +21,7 @@ export const ABOUT = {
     {
       name: "Ritika Negi",
       role: "Founder and formulator",
-      text: "Cosmetic chemist, 11 years in product development for Indian and global skincare labs.",
+      text: "Cosmetic chemist, 6 years in product development for Indian and global skincare labs.",
     },
     {
       name: "Dr. Arjun Bhatt",

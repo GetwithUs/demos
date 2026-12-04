@@ -1,12 +1,5 @@
-import type { StaticImageData } from "next/image";
 import type { DoctorId } from "@/sites/dental-clinic/content/doctors";
-import consultation from "@/sites/dental-clinic/images/consultation.jpg";
-import digitalScan from "@/sites/dental-clinic/images/digital-scan.jpg";
-import kids from "@/sites/dental-clinic/images/kids.jpg";
-import smileAligners from "@/sites/dental-clinic/images/smile-aligners.jpg";
-import smileVeneers from "@/sites/dental-clinic/images/smile-veneers.jpg";
-import smileWhitening from "@/sites/dental-clinic/images/smile-whitening.jpg";
-import studioRoom from "@/sites/dental-clinic/images/studio-room.jpg";
+import { PHOTOS, type Photo } from "@/sites/dental-clinic/images/photos";
 
 export type ToothIconName =
   | "checkup"
@@ -51,8 +44,7 @@ export type Treatment = {
   faqs: Faq[];
   related: string[];
   doctors: DoctorId[];
-  image: StaticImageData;
-  imageAlt: string;
+  photo: Photo;
   emi: boolean;
   /** Minutes the booking flow reserves for a first appointment. */
   bookingMinutes: number;
@@ -137,8 +129,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["fillings", "teeth-whitening", "kids-dentistry"],
     doctors: ["rohan-negi", "sana-qureshi"],
-    image: studioRoom,
-    imageAlt: "A bright treatment room at Ivorine Dental Studio with a modern dental chair",
+    photo: PHOTOS.studioRoom,
     emi: false,
     bookingMinutes: 45,
   },
@@ -208,8 +199,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["root-canal-treatment", "check-up-and-cleaning", "crowns-and-bridges"],
     doctors: ["sana-qureshi", "rohan-negi"],
-    image: consultation,
-    imageAlt: "A dentist showing a patient her X-ray on a screen",
+    photo: PHOTOS.consultation,
     emi: false,
     bookingMinutes: 45,
   },
@@ -291,8 +281,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["crowns-and-bridges", "fillings", "dental-implants"],
     doctors: ["sana-qureshi"],
-    image: digitalScan,
-    imageAlt: "A dentist reviewing 3D scans of a tooth",
+    photo: PHOTOS.digitalScan,
     emi: true,
     bookingMinutes: 60,
   },
@@ -375,8 +364,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["teeth-whitening", "smile-makeover", "kids-dentistry"],
     doctors: ["kunal-bhandari"],
-    image: smileAligners,
-    imageAlt: "A close-up of a smile with straight teeth after clear aligner treatment",
+    photo: PHOTOS.smileAligners,
     emi: true,
     bookingMinutes: 45,
   },
@@ -461,8 +449,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["crowns-and-bridges", "wisdom-tooth-removal", "root-canal-treatment"],
     doctors: ["aditi-rawat", "vikram-thapliyal"],
-    image: digitalScan,
-    imageAlt: "A dentist reviewing 3D scans of teeth to plan treatment",
+    photo: PHOTOS.digitalScan,
     emi: true,
     bookingMinutes: 45,
   },
@@ -535,8 +522,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["root-canal-treatment", "dental-implants", "smile-makeover"],
     doctors: ["aditi-rawat"],
-    image: consultation,
-    imageAlt: "A dentist explaining crown options to a patient",
+    photo: PHOTOS.consultation,
     emi: true,
     bookingMinutes: 45,
   },
@@ -603,8 +589,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["check-up-and-cleaning", "smile-makeover", "braces-and-aligners"],
     doctors: ["aditi-rawat", "sana-qureshi"],
-    image: smileWhitening,
-    imageAlt: "A close-up of a bright smile after professional whitening",
+    photo: PHOTOS.smileWhitening,
     emi: false,
     bookingMinutes: 75,
   },
@@ -681,8 +666,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["teeth-whitening", "crowns-and-bridges", "braces-and-aligners"],
     doctors: ["aditi-rawat"],
-    image: smileVeneers,
-    imageAlt: "A close-up of a natural-looking smile after porcelain veneers",
+    photo: PHOTOS.smileVeneers,
     emi: true,
     bookingMinutes: 60,
   },
@@ -756,8 +740,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["check-up-and-cleaning", "braces-and-aligners", "fillings"],
     doctors: ["rohan-negi"],
-    image: kids,
-    imageAlt: "A dentist gently checking a child's teeth",
+    photo: PHOTOS.kids,
     emi: false,
     bookingMinutes: 30,
   },
@@ -833,8 +816,7 @@ export const TREATMENTS: Treatment[] = [
     ],
     related: ["dental-implants", "check-up-and-cleaning", "root-canal-treatment"],
     doctors: ["vikram-thapliyal"],
-    image: studioRoom,
-    imageAlt: "A calm, bright treatment room ready for a procedure",
+    photo: PHOTOS.studioRoom,
     emi: false,
     bookingMinutes: 45,
   },

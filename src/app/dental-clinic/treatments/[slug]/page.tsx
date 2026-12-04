@@ -91,8 +91,8 @@ export default async function TreatmentPage({ params }: Props) {
             <div className="relative animate-dental-fade">
               <div className="relative aspect-[4/3] overflow-hidden rounded-t-[12rem] rounded-b-[2rem] bg-dental-sand shadow-dental-lift">
                 <Image
-                  src={treatment.image}
-                  alt={treatment.imageAlt}
+                  src={treatment.photo.src}
+                  alt={treatment.photo.alt}
                   fill
                   preload
                   sizes="(min-width: 1024px) 480px, 92vw"

@@ -1,19 +1,19 @@
 # Oruvi Skin photo slots
 
-Product imagery is drawn in code (components/ProductVisual.tsx), so only these lifestyle photos are needed. Each file is a free Unsplash photo (Unsplash License: free to use and edit, no attribution required), cropped to the exact size the design uses. To swap one, replace the file under the same name and size (or the same aspect ratio, larger is fine). Pages import them statically, so nothing else changes.
+Product imagery is drawn in code (components/ProductVisual.tsx), so only these lifestyle photos are needed. Each file is a free Unsplash photo (Unsplash License: free to use and edit, no attribution required; each page was checked to be the free licence, not Unsplash+), cropped to the exact size the design uses. To swap one, replace the file under the same name and size (or the same aspect ratio, larger is fine), and update its alt text where the page uses it. Each photo is used once: the home page (`app/skincare/(shop)/page.tsx`) or the about page.
 
 ## Sources
 
-| File          | Unsplash photo                          | Edits                            |
-| ------------- | --------------------------------------- | -------------------------------- |
-| hero.jpg      | https://unsplash.com/photos/uHCrVTaZ-o0 | Cropped                          |
-| texture.jpg   | https://unsplash.com/photos/kD9qprR6HBI | Cropped and mirrored left-right  |
-| routine.jpg   | https://unsplash.com/photos/Vpcy3ytvQVw | Cropped                          |
-| community.jpg | https://unsplash.com/photos/Bt05TbinesM | Cropped                          |
-| founder.jpg   | https://unsplash.com/photos/PMdhuf3r8Sg | Cropped                          |
-| about-lab.jpg | https://unsplash.com/photos/cuqp2Jzz_lY | Cropped                          |
+| File          | Unsplash photo                          | Edits                           |
+| ------------- | --------------------------------------- | ------------------------------- |
+| hero.jpg      | https://unsplash.com/photos/uHCrVTaZ-o0 | Cropped                         |
+| texture.jpg   | https://unsplash.com/photos/kD9qprR6HBI | Cropped and mirrored left-right |
+| routine.jpg   | https://unsplash.com/photos/TV94u7ziL1A | Cropped                         |
+| community.jpg | https://unsplash.com/photos/Bt05TbinesM | Cropped                         |
+| founder.jpg   | https://unsplash.com/photos/PMdhuf3r8Sg | Cropped                         |
+| about-lab.jpg | https://unsplash.com/photos/cuqp2Jzz_lY | Cropped                         |
 
-The people shown are models, not the (made-up) brand's founder or customers.
+The people shown are models, not the (made-up) brand's founder or customers. The founder's bio (`content/pages.ts`) gives 6 years of experience to fit her photo, and the routine photo is a daylight scene because the card over it is the morning routine. Indian models are preferred; several current photos show other models, and a brand using this template should replace them with its own.
 
 ## What each slot needs
 

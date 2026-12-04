@@ -1,11 +1,10 @@
 import type { StaticImageData } from "next/image";
-import smileAligners from "@/sites/dental-clinic/images/smile-aligners.jpg";
-import smileVeneers from "@/sites/dental-clinic/images/smile-veneers.jpg";
-import smileWhitening from "@/sites/dental-clinic/images/smile-whitening.jpg";
+import { PHOTOS, type Photo } from "@/sites/dental-clinic/images/photos";
 
 /**
- * Before and after cases. Each pair uses one "after" photo; the "before" is the same photo with
- * a CSS filter, until real case photos (with patient consent) replace them.
+ * Illustrative before and after cases, shown with stock photos of models. Each pair uses one
+ * "after" photo; the "before" is the same photo with a CSS filter, until a clinic using this
+ * template adds its own case photos (with each patient's written consent).
  */
 export type SmileCase = {
   id: string;
@@ -15,10 +14,10 @@ export type SmileCase = {
   doctor: string;
   duration: string;
   story: string;
-  photo: StaticImageData;
+  /** The "after" photo; its alt describes the slider. */
+  photo: Photo;
   /** A real "before" photo, when available. Without it the slider dulls the "after" photo. */
   before?: StaticImageData;
-  alt: string;
 };
 
 export const SMILE_CASES: SmileCase[] = [
@@ -31,8 +30,7 @@ export const SMILE_CASES: SmileCase[] = [
     duration: "1 visit, 75 minutes",
     story:
       "Years of strong chai had left an even yellow tint. One in-studio session and a week of take-home top-ups brightened her smile by several shades.",
-    photo: smileWhitening,
-    alt: "A smile with yellow tea stains before whitening and noticeably brighter teeth after",
+    photo: PHOTOS.smileWhitening,
   },
   {
     id: "aligners",
@@ -43,8 +41,7 @@ export const SMILE_CASES: SmileCase[] = [
     duration: "14 months",
     story:
       "Overlapping lower front teeth that trapped food. Twenty-eight sets of clear aligners, worn through two job changes, without anyone noticing.",
-    photo: smileAligners,
-    alt: "Crowded front teeth before clear aligners and an even, straight smile after",
+    photo: PHOTOS.smileAligners,
   },
   {
     id: "veneers",
@@ -55,7 +52,6 @@ export const SMILE_CASES: SmileCase[] = [
     duration: "3 visits over 2 weeks",
     story:
       "A fall from a scooter years ago left two chipped front teeth. A digital mock-up, then six composite veneers matched to the natural shade.",
-    photo: smileVeneers,
-    alt: "Chipped and uneven front teeth before veneers and a natural, even smile after",
+    photo: PHOTOS.smileVeneers,
   },
 ];

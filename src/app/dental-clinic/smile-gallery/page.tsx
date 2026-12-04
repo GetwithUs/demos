@@ -30,9 +30,9 @@ export default function SmileGalleryPage() {
               className="dental-reveal grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14"
             >
               <BeforeAfter
-                after={c.photo}
+                after={c.photo.src}
                 before={c.before}
-                alt={c.alt}
+                alt={c.photo.alt}
                 sizes="(min-width: 1024px) 700px, 92vw"
                 preload={i === 0}
                 className={i % 2 === 1 ? "lg:order-2" : undefined}
@@ -69,8 +69,9 @@ export default function SmileGalleryPage() {
 
         <p className="mt-20 flex max-w-3xl gap-3 rounded-2xl bg-dental-paper p-5 text-[0.9375rem] leading-relaxed text-dental-muted shadow-dental-soft">
           <Info aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-dental-brass-deep" />
-          Photos are shared with each patient&rsquo;s written consent. Every mouth is different, so
-          your result may differ; your dentist will show you a realistic preview before you start.
+          These cases are illustrative and show models, not real patients. Every mouth is different,
+          so your result may differ; your dentist will show you a realistic preview before you
+          start.
         </p>
       </Container>
 

@@ -1,15 +1,25 @@
 // Writes a labelled placeholder photo at the exact size a design needs, so pages can import it
 // now and the real photo can replace the file later under the same name.
-// Usage: pnpm placeholder <output.jpg> <width> <height> "<what the photo shows>" [#background]
-import { mkdirSync } from "node:fs";
+// Usage: pnpm placeholder <output.jpg> <width> <height> "<what the photo shows>" [#background] [--force]
+// It never overwrites an existing file unless --force is given: the real photos in the images
+// folders are cropped and some are hand-edited, and a placeholder would silently replace them.
+import { existsSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import sharp from "sharp";
 
-const [out, w, h, label = "Photo", bg = "#d9dee3"] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const force = args.includes("--force");
+const [out, w, h, label = "Photo", bg = "#d9dee3"] = args.filter((a) => a !== "--force");
 const width = Number(w);
 const height = Number(h);
 if (!out || !width || !height) {
-  console.error('Usage: pnpm placeholder <output.jpg> <width> <height> "<label>" [#background]');
+  console.error(
+    'Usage: pnpm placeholder <output.jpg> <width> <height> "<label>" [#background] [--force]',
+  );
+  process.exit(1);
+}
+if (existsSync(out) && !force) {
+  console.error(`${out} already exists (it may be a real photo). Add --force to replace it.`);
   process.exit(1);
 }
 

@@ -62,7 +62,8 @@ export default function SkincareHome() {
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="aspect-square w-full rounded-[2rem] object-cover"
             />
-            <div className="absolute right-4 bottom-4 left-4 rounded-2xl bg-white/90 p-4 text-sm text-skin-body backdrop-blur sm:right-auto sm:max-w-xs">
+            {/* Below the photo on phones, where a full-width card would cover the swatch. */}
+            <div className="mt-3 rounded-2xl bg-white/90 p-4 text-sm text-skin-body backdrop-blur sm:absolute sm:bottom-4 sm:left-4 sm:mt-0 sm:max-w-xs">
               <p className="font-medium text-skin-ink">
                 Every active, at a strength you can read on the label.
               </p>
@@ -172,7 +173,7 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-[560px] animate-skin-fade-up [animation-delay:120ms]">
           <Image
             src={heroImage}
-            alt="A woman with dewy skin spritzing an Oruvi face mist"
+            alt="A woman with dewy skin spritzing a toner onto her face"
             preload
             sizes="(min-width: 1024px) 560px, 100vw"
             className="aspect-[4/5] w-full rounded-[2rem] object-cover"
@@ -335,7 +336,7 @@ function QuizTeaser() {
           <div className="relative min-h-[420px]">
             <Image
               src={routineImage}
-              alt="A woman doing her skincare routine at a mirror"
+              alt="A woman smiling at her bathroom mirror during her morning skincare routine"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
