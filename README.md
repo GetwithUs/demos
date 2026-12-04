@@ -22,10 +22,13 @@ pnpm check        # typecheck, lint, tests
 pnpm build
 ```
 
-- Photos: labelled placeholders at exact sizes, listed in `src/sites/*/images/PHOTOS.md`. Replace a
-  file under the same name to swap in a real photo. Product images are SVG pack renders
-  (`src/sites/skincare/components/ProductVisual.tsx`).
-- New placeholder: `pnpm placeholder <file.jpg> <width> <height> "<what it shows>" "#hex"`.
+- Photos: free Unsplash photos cropped to exact sizes. `src/sites/*/images/PHOTOS.md` lists each
+  slot, its source and any edits. To swap one, replace the file under the same name and update its
+  alt text (for the clinic, in `src/sites/dental-clinic/images/photos.ts`). Product images are SVG
+  pack renders (`src/sites/skincare/components/ProductVisual.tsx`).
+- New placeholder, for a new photo slot only:
+  `pnpm placeholder <file.jpg> <width> <height> "<what it shows>" "#hex"`. It refuses to overwrite
+  an existing file (several photos are hand-edited); add `--force` to replace one on purpose.
 - Visit counting: one anonymous `demo_visited` event per visit to PostHog through the main site's
   `/gwr` proxy, which posts "Someone visited the ... demo" to Discord. Sent only on getwithus.in
   (the proxy exists only there), only with `NEXT_PUBLIC_POSTHOG_KEY` set (see `.env.example`),

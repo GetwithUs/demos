@@ -9,7 +9,7 @@ import {
   STUDIO_PHOTOS,
   TECHNOLOGY,
 } from "@/sites/dental-clinic/content/studio";
-import studioRoom from "@/sites/dental-clinic/images/studio-room.jpg";
+import { PHOTOS } from "@/sites/dental-clinic/images/photos";
 
 export const metadata: Metadata = {
   title: "Safety, sterilisation and technology",
@@ -111,8 +111,8 @@ export default function SafetyPage() {
             </h2>
             <div className="relative mt-8 aspect-[4/3] overflow-hidden rounded-t-[10rem] rounded-b-[2rem] bg-dental-sand">
               <Image
-                src={studioRoom}
-                alt="A treatment room with a modern dental chair by a large window"
+                src={PHOTOS.studioRoom.src}
+                alt={PHOTOS.studioRoom.alt}
                 fill
                 sizes="(min-width: 1024px) 440px, 92vw"
                 className="object-cover"

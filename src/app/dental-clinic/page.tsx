@@ -45,8 +45,7 @@ import { CARE_PLAN, EMI } from "@/sites/dental-clinic/content/payments";
 import { REVIEWS } from "@/sites/dental-clinic/content/reviews";
 import { CONCERNS, FIRST_VISIT_STEPS, WHY_US } from "@/sites/dental-clinic/content/studio";
 import { TREATMENTS } from "@/sites/dental-clinic/content/treatments";
-import hero from "@/sites/dental-clinic/images/hero.jpg";
-import lounge from "@/sites/dental-clinic/images/studio-lounge.jpg";
+import { PHOTOS } from "@/sites/dental-clinic/images/photos";
 import { formatINR } from "@/sites/dental-clinic/lib/format";
 
 export const metadata: Metadata = {
@@ -145,8 +144,8 @@ export default function DentalHome() {
             />
             <div className="relative aspect-[4/4.4] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-dental-sand shadow-dental-lift sm:aspect-[1080/1320]">
               <Image
-                src={hero}
-                alt="A smiling patient chatting with her dentist in a bright treatment room at Ivorine"
+                src={PHOTOS.hero.src}
+                alt={PHOTOS.hero.alt}
                 fill
                 preload
                 sizes="(min-width: 1024px) 520px, (min-width: 640px) 480px, 92vw"
@@ -274,8 +273,8 @@ export default function DentalHome() {
           <div className="dental-reveal">
             <div className="relative mx-auto aspect-[4/5] max-w-[28rem] overflow-hidden rounded-t-[999px] rounded-b-[2rem] bg-dental-spruce lg:max-w-none">
               <Image
-                src={lounge}
-                alt="The calm reception lounge at Ivorine, with warm wood, a linen sofa and plants"
+                src={PHOTOS.lounge.src}
+                alt={PHOTOS.lounge.alt}
                 fill
                 sizes="(min-width: 1024px) 460px, 92vw"
                 className="object-cover"
@@ -322,16 +321,16 @@ export default function DentalHome() {
       <section aria-labelledby="dental-gallery-title" className="dental-reveal">
         <Container className="grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
           <BeforeAfter
-            after={featuredCase.photo}
+            after={featuredCase.photo.src}
             before={featuredCase.before}
-            alt={featuredCase.alt}
+            alt={featuredCase.photo.alt}
             sizes="(min-width: 1024px) 680px, 92vw"
           />
           <div>
             <SectionHeading
               id="dental-gallery-title"
               eyebrow="Smile gallery"
-              title="Real changes, explained honestly."
+              title="Changes you can see, explained honestly."
             />
             <p className="mt-6 font-dental-display text-[1.3rem] leading-snug text-dental-ink">
               {featuredCase.title}

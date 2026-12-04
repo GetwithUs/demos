@@ -1,7 +1,4 @@
-import type { StaticImageData } from "next/image";
-import consultation from "@/sites/dental-clinic/images/consultation.jpg";
-import digitalScan from "@/sites/dental-clinic/images/digital-scan.jpg";
-import sterilisation from "@/sites/dental-clinic/images/sterilisation.jpg";
+import { PHOTOS, type Photo } from "@/sites/dental-clinic/images/photos";
 
 export const WHY_US = [
   {
@@ -87,24 +84,12 @@ export const TECHNOLOGY: Technology[] = [
   },
 ];
 
-export type StudioPhoto = { src: StaticImageData; alt: string; caption: string };
+export type StudioPhoto = Photo & { caption: string };
 
 export const STUDIO_PHOTOS: StudioPhoto[] = [
-  {
-    src: sterilisation,
-    alt: "The sterilisation room with an autoclave and sealed instrument pouches",
-    caption: "The sterilisation room",
-  },
-  {
-    src: digitalScan,
-    alt: "A dentist scanning a patient's teeth with an intraoral scanner",
-    caption: "3D scans instead of impressions",
-  },
-  {
-    src: consultation,
-    alt: "A dentist showing a patient an X-ray on a screen",
-    caption: "Every plan explained on screen",
-  },
+  { ...PHOTOS.sterilisation, caption: "Sealed pouches, opened at your chair" },
+  { ...PHOTOS.digitalScan, caption: "Implants planned on 3D scans" },
+  { ...PHOTOS.consultation, caption: "Every plan explained on screen" },
 ];
 
 export const FIRST_VISIT_STEPS = [

@@ -6,8 +6,7 @@ import { CtaBand, FaqList } from "@/sites/dental-clinic/components/sections";
 import { Container, Eyebrow, PageIntro, buttonClasses } from "@/sites/dental-clinic/components/ui";
 import { FAQ_GROUPS } from "@/sites/dental-clinic/content/faqs";
 import { FIRST_VISIT_BRING, FIRST_VISIT_STEPS } from "@/sites/dental-clinic/content/studio";
-import consultation from "@/sites/dental-clinic/images/consultation.jpg";
-import kids from "@/sites/dental-clinic/images/kids.jpg";
+import { PHOTOS } from "@/sites/dental-clinic/images/photos";
 import { formatINR } from "@/sites/dental-clinic/lib/format";
 
 export const metadata: Metadata = {
@@ -83,8 +82,8 @@ export default function FirstVisitPage() {
           <div className="space-y-6">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-dental-sand">
               <Image
-                src={consultation}
-                alt="A dentist explaining an X-ray on a screen to a patient"
+                src={PHOTOS.consultation.src}
+                alt={PHOTOS.consultation.alt}
                 fill
                 sizes="(min-width: 1024px) 460px, 92vw"
                 loading="eager"
@@ -149,8 +148,8 @@ export default function FirstVisitPage() {
         >
           <div className="relative aspect-[4/3] h-full lg:aspect-auto lg:min-h-[22rem]">
             <Image
-              src={kids}
-              alt="A smiling child in the dental chair while the dentist shows a toothbrush"
+              src={PHOTOS.kids.src}
+              alt={PHOTOS.kids.alt}
               fill
               sizes="(min-width: 1024px) 600px, 100vw"
               className="object-cover"
