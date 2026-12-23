@@ -58,6 +58,7 @@ export function TreatmentCard({
   );
 }
 
+/** Render from server components only: its years come from YearsSince (see there). */
 export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: string }) {
   return (
     <article className={cn("group flex flex-col", className)}>

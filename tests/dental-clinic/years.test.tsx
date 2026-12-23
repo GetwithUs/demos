@@ -1,9 +1,15 @@
+// @vitest-environment jsdom
+import { act } from "react";
+import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import YearsCount from "@/sites/dental-clinic/components/YearsCount";
 import { CLINIC, SOCIAL_PROOF } from "@/sites/dental-clinic/content/clinic";
 import { DOCTORS } from "@/sites/dental-clinic/content/doctors";
 import { yearsSince } from "@/sites/dental-clinic/lib/format";
+
+// Lets act() flush React's updates, as a test renderer would.
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 describe("yearsSince", () => {
   it("counts calendar years", () => {
@@ -36,8 +42,46 @@ describe("the studio's years", () => {
     expect(founder.bio.join(" ")).toContain(`open Ivorine in ${CLINIC.since}`);
     expect(CLINIC.since - founder.practisingSince).toBe(6);
   });
+});
 
-  it("render the count from build time on the server, so hydration matches", () => {
-    expect(renderToString(<YearsCount since={2013} built={12} />)).toBe("12 years");
+describe("YearsCount", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    document.body.replaceChildren();
+  });
+
+  /** Server HTML from a 2026 build (13 years), hydrated in a browser whose clock says `now`. */
+  async function hydrateAt(now: string) {
+    const element = <YearsCount since={2013} built={13} />;
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(element);
+    document.body.append(container);
+    const serverText = container.textContent;
+
+    vi.useFakeTimers({ toFake: ["Date"], now: new Date(now) });
+    const errors: unknown[] = [];
+    vi.spyOn(console, "error").mockImplementation((...args) => errors.push(args));
+    const root = await act(async () =>
+      hydrateRoot(container, element, { onRecoverableError: (error) => errors.push(error) }),
+    );
+    const text = container.textContent;
+    await act(async () => root.unmount());
+    return { serverText, text, errors };
+  }
+
+  it("serves the build-time count, then shows the visitor's year with no hydration error", async () => {
+    const { serverText, text, errors } = await hydrateAt("2027-01-02T10:00:00+05:30");
+    expect(serverText).toBe("13 years");
+    expect(text).toBe("14 years");
+    expect(errors).toEqual([]);
+  });
+
+  it("never counts back from the build-time figure when the device clock is behind", async () => {
+    for (const now of ["2020-06-01T10:00:00+05:30", "1970-01-01T10:00:00+05:30"]) {
+      const { text, errors } = await hydrateAt(now);
+      expect(text, now).toBe("13 years");
+      expect(errors).toEqual([]);
+    }
   });
 });
