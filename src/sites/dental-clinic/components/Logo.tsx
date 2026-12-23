@@ -13,6 +13,9 @@ export default function Logo({
     <Link
       href="/dental-clinic"
       className={cn("group inline-flex items-center gap-2.5 rounded-md", className)}
+      // Starts with the visible text. A hidden ", home" span would be read as a block (sr-only is
+      // absolutely positioned), giving "Ivorine Dental Studio , home".
+      aria-label="Ivorine Dental Studio, home"
     >
       <LogoMark className="h-9 w-auto transition-transform duration-500 ease-dental group-hover:-translate-y-0.5" />
       <span className="flex flex-col leading-none">
@@ -23,7 +26,7 @@ export default function Logo({
           )}
         >
           Ivorine
-        </span>
+        </span>{" "}
         <span
           className={cn(
             "mt-1 text-[0.625rem] font-semibold tracking-[0.28em] uppercase",
@@ -33,7 +36,6 @@ export default function Logo({
           Dental Studio
         </span>
       </span>
-      <span className="sr-only">, home</span>
     </Link>
   );
 }
