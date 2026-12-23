@@ -59,3 +59,10 @@ export function toMinutes(hhmm: string): number {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;
 }
+
+const yearInIndia = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", year: "numeric" });
+
+/** Calendar years from `since` to the current year in India, as in 13 for 2013 during 2026. */
+export function yearsSince(since: number, now: Date): number {
+  return Number(yearInIndia.format(now)) - since;
+}

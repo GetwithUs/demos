@@ -32,6 +32,7 @@ import {
   Stars,
   buttonClasses,
 } from "@/sites/dental-clinic/components/ui";
+import YearsSince from "@/sites/dental-clinic/components/YearsSince";
 import {
   CLINIC,
   FULL_ADDRESS,
@@ -195,7 +196,7 @@ export default function DentalHome() {
               >
                 <dt className="text-[0.875rem] leading-snug text-dental-muted">{stat.label}</dt>
                 <dd className="font-dental-display text-[2.4rem] leading-none text-dental-ink tabular-nums">
-                  {stat.value}
+                  {"yearsSince" in stat ? <YearsSince since={stat.yearsSince} /> : stat.value}
                 </dd>
               </div>
             ))}

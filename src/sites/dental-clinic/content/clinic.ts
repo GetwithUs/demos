@@ -82,9 +82,12 @@ export const GETTING_HERE = [
   },
 ] as const;
 
-export const SOCIAL_PROOF = [
-  { value: "12 years", label: "Caring for Dehradun, since 2013" },
+/** A figure in "the studio in numbers": fixed text, or the years since a year, counted when shown. */
+export type Stat = { label: string } & ({ value: string } | { yearsSince: number });
+
+export const SOCIAL_PROOF: readonly Stat[] = [
+  { yearsSince: CLINIC.since, label: `Caring for Dehradun, since ${CLINIC.since}` },
   { value: CLINIC.patients, label: "Patients seen" },
   { value: `${CLINIC.rating.average}`, label: `Average from ${CLINIC.rating.count} reviews` },
   { value: "4", label: "Specialist dentists (MDS)" },
-] as const;
+];

@@ -13,7 +13,8 @@ export type Doctor = {
   role: string;
   qualifications: string;
   specialty: string;
-  experienceYears: number;
+  /** The year they started practising; pages show the years since then. */
+  practisingSince: number;
   photo?: StaticImageData;
   initials: string;
   short: string;
@@ -33,7 +34,7 @@ export const DOCTORS: Doctor[] = [
     role: "Founder and lead prosthodontist",
     qualifications: "BDS, MDS (Prosthodontics and Crown and Bridge)",
     specialty: "Implants, crowns and smile makeovers",
-    experienceYears: 15,
+    practisingSince: 2007,
     photo: aditi,
     initials: "AR",
     short:
@@ -62,7 +63,7 @@ export const DOCTORS: Doctor[] = [
     role: "Orthodontist",
     qualifications: "BDS, MDS (Orthodontics and Dentofacial Orthopaedics)",
     specialty: "Braces and clear aligners",
-    experienceYears: 11,
+    practisingSince: 2015,
     photo: kunal,
     initials: "KB",
     short:
@@ -91,7 +92,7 @@ export const DOCTORS: Doctor[] = [
     role: "Endodontist",
     qualifications: "BDS, MDS (Conservative Dentistry and Endodontics)",
     specialty: "Root canals and tooth-saving treatment",
-    experienceYears: 9,
+    practisingSince: 2017,
     photo: sana,
     initials: "SQ",
     short:
@@ -120,7 +121,7 @@ export const DOCTORS: Doctor[] = [
     role: "Paediatric dentist",
     qualifications: "BDS, MDS (Paediatric and Preventive Dentistry)",
     specialty: "Children's dentistry",
-    experienceYears: 7,
+    practisingSince: 2019,
     photo: rohan,
     initials: "RN",
     short:
@@ -145,7 +146,7 @@ export const DOCTORS: Doctor[] = [
     role: "Visiting oral and maxillofacial surgeon",
     qualifications: "BDS, MDS (Oral and Maxillofacial Surgery)",
     specialty: "Wisdom teeth and oral surgery",
-    experienceYears: 16,
+    practisingSince: 2010,
     initials: "VT",
     short:
       "Visits on Tuesdays and Fridays for wisdom tooth removal, complex extractions and bone grafting before implants.",
