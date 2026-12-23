@@ -26,6 +26,9 @@ pnpm build
   slot, its source and any edits. To swap one, replace the file under the same name and update its
   alt text (for the clinic, in `src/sites/dental-clinic/images/photos.ts`). Product images are SVG
   pack renders (`src/sites/skincare/components/ProductVisual.tsx`).
+- Demos index (`src/app/page.tsx`): its previews in `src/assets/previews/` are screenshots of each
+  demo's home page, the same files the main site shows; retake both copies when a home page
+  changes. Its links to the main site are plain absolute `<a>` links (`src/lib/main-site.ts`).
 - New placeholder, for a new photo slot only:
   `pnpm placeholder <file.jpg> <width> <height> "<what it shows>" "#hex"`. It refuses to overwrite
   an existing file (several photos are hand-edited); add `--force` to replace one on purpose.
