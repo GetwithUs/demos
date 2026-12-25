@@ -5,8 +5,8 @@ allowBuilds:
   unrs-resolver: false
 overrides:
   # Security floors for development-only dependencies (Dependabot alerts, December 2026), as on
-  # the main site. Only the vulnerable ranges are raised. Both arrive through eslint-config-next:
-  # cross-spawn through eslint (which asks for ^7.0.6), minimatch through
+  # the main site. Only the vulnerable ranges are raised. cross-spawn comes through eslint (a
+  # direct dev dependency, which asks for ^7.0.6), minimatch through eslint-config-next's
   # @typescript-eslint/typescript-estree (which asks for ^11.0.1). Drop each once that parent asks
   # for at least the fixed version (cross-spawn 7.1.1, minimatch 11.0.10).
   "cross-spawn@<7.1.1": "^7.1.1"
