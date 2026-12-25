@@ -3,5 +3,13 @@ allowBuilds:
   # sharp ships prebuilt binaries; its install script only matters for builds from source.
   sharp: false
   unrs-resolver: false
+overrides:
+  # Security floors for development-only dependencies (Dependabot alerts, December 2026), as on
+  # the main site. Only the vulnerable ranges are raised. cross-spawn comes through eslint (a
+  # direct dev dependency, which asks for ^7.0.6), minimatch through eslint-config-next's
+  # @typescript-eslint/typescript-estree (which asks for ^11.0.1). Drop each once that parent asks
+  # for at least the fixed version (cross-spawn 7.1.1, minimatch 11.0.10).
+  "cross-spawn@<7.1.1": "^7.1.1"
+  "minimatch@>=11.0.6 <11.0.10": "^11.0.10"
 minimumReleaseAgeExclude:
   - lucide-react@1.66.0

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { ToothIcon } from "@/sites/dental-clinic/components/icons";
 import { Stars } from "@/sites/dental-clinic/components/ui";
+import YearsSince from "@/sites/dental-clinic/components/YearsSince";
 import type { Doctor } from "@/sites/dental-clinic/content/doctors";
 import type { Review } from "@/sites/dental-clinic/content/reviews";
 import type { Treatment } from "@/sites/dental-clinic/content/treatments";
@@ -57,6 +58,7 @@ export function TreatmentCard({
   );
 }
 
+/** Render from server components only: its years come from YearsSince (see there). */
 export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: string }) {
   return (
     <article className={cn("group flex flex-col", className)}>
@@ -75,7 +77,7 @@ export function DoctorCard({ doctor, className }: { doctor: Doctor; className?: 
           </span>
         )}
         <span className="absolute bottom-3 left-3 rounded-full bg-dental-paper/90 px-3 py-1 text-[0.75rem] font-semibold text-dental-ink backdrop-blur">
-          {doctor.experienceYears} years
+          <YearsSince since={doctor.practisingSince} />
         </span>
       </div>
       <h3 className="mt-5 font-dental-display text-[1.35rem] leading-tight text-dental-ink">

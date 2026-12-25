@@ -5,6 +5,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { CtaBand } from "@/sites/dental-clinic/components/sections";
 import { Container, PageIntro, Pill, buttonClasses } from "@/sites/dental-clinic/components/ui";
+import YearsSince from "@/sites/dental-clinic/components/YearsSince";
 import { DOCTORS, RESIDENT_DOCTORS } from "@/sites/dental-clinic/content/doctors";
 
 export const metadata: Metadata = {
@@ -93,7 +94,8 @@ export default function DoctorsPage() {
                 </h2>
                 <p className="mt-2 text-lg font-medium text-dental-spruce">{doctor.role}</p>
                 <p className="mt-1 text-[0.9375rem] text-dental-muted">
-                  {doctor.qualifications}. {doctor.experienceYears} years of experience.
+                  {doctor.qualifications}. <YearsSince since={doctor.practisingSince} /> of
+                  experience.
                 </p>
                 <div className="mt-6 space-y-4 text-[1.0625rem] leading-relaxed text-dental-body">
                   {doctor.bio.map((p) => (
@@ -177,7 +179,8 @@ export default function DoctorsPage() {
                   </div>
                 </div>
                 <p className="mt-4 text-[0.9375rem] text-dental-muted">
-                  {doctor.qualifications}. {doctor.experienceYears} years of experience.
+                  {doctor.qualifications}. <YearsSince since={doctor.practisingSince} /> of
+                  experience.
                 </p>
                 <p className="mt-3 leading-relaxed text-dental-body">{doctor.short}</p>
                 <div className="mt-5">

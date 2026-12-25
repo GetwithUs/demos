@@ -8,6 +8,9 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
       href="/skincare"
       onClick={onClick}
       className={cn("inline-flex items-center gap-2 text-skin-ink", className)}
+      // Starts with the visible text, "Oruvi Skin" (the space and the lowercase word are in the
+      // markup, so the name contains it). A hidden ", home" span would not do: sr-only is
+      // absolutely positioned, so browsers read it as a block and name the link "Oruvi Skin , home".
       aria-label="Oruvi Skin, home"
     >
       <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
@@ -22,8 +25,10 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
         />
       </svg>
       <span className="flex items-baseline gap-1.5 leading-none">
-        <span className="font-skin-display text-[1.6rem] font-medium tracking-tight">Oruvi</span>
-        <span className="text-[0.6rem] font-semibold tracking-[0.32em] text-skin-subtle">SKIN</span>
+        <span className="font-skin-display text-[1.6rem] font-medium tracking-tight">Oruvi</span>{" "}
+        <span className="text-[0.6rem] font-semibold tracking-[0.32em] text-skin-subtle uppercase">
+          Skin
+        </span>
       </span>
     </Link>
   );
@@ -90,7 +95,7 @@ export function PaymentMarks({ className }: { className?: string }) {
         </span>
       </li>
       <li className={cn(chip, "text-[#1d3c78]")}>
-        Ru<span className="text-[#e6772e]">Pay</span>
+        Ru<span className="text-[#b35514]">Pay</span>
       </li>
       <li className={cn(chip, "text-skin-ink")}>Net banking</li>
       <li className={cn(chip, "text-skin-ink")}>COD</li>

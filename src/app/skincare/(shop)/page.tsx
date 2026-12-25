@@ -2,6 +2,7 @@ import { ArrowRight, BadgeCheck, Check, Star } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ScrollRail from "@/components/ScrollRail";
 import { cn } from "@/lib/cn";
 import {
   HeroProductChip,
@@ -217,7 +218,10 @@ function TrustStrip() {
   return (
     <section aria-label="Why shoppers trust Oruvi" className="border-y border-skin-line bg-white">
       <Container>
-        <ul className="-mx-4 skin-no-scrollbar flex snap-x gap-8 overflow-x-auto px-4 py-5 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible">
+        <ScrollRail
+          label="Oruvi promises"
+          className="-mx-4 skin-no-scrollbar flex snap-x gap-8 overflow-x-auto px-4 py-5 sm:mx-0 sm:px-0 lg:grid lg:grid-cols-5 lg:gap-6 lg:overflow-visible"
+        >
           {TRUST_POINTS.map((t) => (
             <li key={t.title} className="flex shrink-0 snap-start items-center gap-3 lg:shrink">
               <span className="grid size-10 place-items-center rounded-full bg-skin-accent-soft text-skin-accent">
@@ -229,7 +233,7 @@ function TrustStrip() {
               </span>
             </li>
           ))}
-        </ul>
+        </ScrollRail>
       </Container>
     </section>
   );

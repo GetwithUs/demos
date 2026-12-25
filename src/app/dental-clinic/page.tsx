@@ -11,6 +11,7 @@ import {
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ScrollRail from "@/components/ScrollRail";
 import { cn } from "@/lib/cn";
 import { ChatButton } from "@/sites/dental-clinic/components/ActionButtons";
 import AppointmentSummary from "@/sites/dental-clinic/components/AppointmentSummary";
@@ -32,6 +33,7 @@ import {
   Stars,
   buttonClasses,
 } from "@/sites/dental-clinic/components/ui";
+import YearsSince from "@/sites/dental-clinic/components/YearsSince";
 import {
   CLINIC,
   FULL_ADDRESS,
@@ -195,7 +197,7 @@ export default function DentalHome() {
               >
                 <dt className="text-[0.875rem] leading-snug text-dental-muted">{stat.label}</dt>
                 <dd className="font-dental-display text-[2.4rem] leading-none text-dental-ink tabular-nums">
-                  {stat.value}
+                  {"yearsSince" in stat ? <YearsSince since={stat.yearsSince} /> : stat.value}
                 </dd>
               </div>
             ))}
@@ -406,7 +408,10 @@ export default function DentalHome() {
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </div>
-            <ul className="dental-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0">
+            <ScrollRail
+              label="Patient reviews"
+              className="dental-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0"
+            >
               {REVIEWS.slice(0, 4).map((review, i) => (
                 <li
                   key={review.id}
@@ -415,7 +420,7 @@ export default function DentalHome() {
                   <ReviewCard review={review} index={i} />
                 </li>
               ))}
-            </ul>
+            </ScrollRail>
           </div>
         </Container>
       </section>

@@ -18,7 +18,8 @@
   --color-skin-rose: #b5574c;
   --color-skin-rose-soft: #f6e3df;
   --color-skin-star: #d99a1e;
-  --color-skin-success: #2e7d4f;
+  /* At least 4.5:1 on white, the cream background and every product tint. */
+  --color-skin-success: #286e45;
   --color-skin-danger: #b4483c;
 }
 
